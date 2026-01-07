@@ -1,12 +1,46 @@
+import useAuthStore from '@/store/authStore';
+import { createDrivesDeatiles } from '@/utils/driverDetailesTableOps';
 import React, { useState } from 'react';
 
 const PublishRide = () => {
 
-    const [licenseNumber , setLicenseNumber] = useState("")
-    const [vehicleNumber ,setVehicleNumber] = useState("")
-    const [experience , setExperience] = useState("")
+    const [licenseNumber, setLicenseNumber] = useState("")
+    const [vehicleNumber, setVehicleNumber] = useState("")
+    const [experience, setExperience] = useState("")
 
-    const handleSumbit = () =>{
+    const currentUser = useAuthStore((state) => state.currentUser)
+
+    const userProfile = useAuthStore((state) => state.userProfile)
+
+      
+
+    console.log("userProfile :- ", userProfile);
+    
+
+
+
+
+    const handleSumbit = async (e) => {
+        e.preventDefault();
+
+        if (!licenseNumber || !vehicleNumber || !experience) {
+            return alert("Please fill all fields and ensure experience > 0");
+        }
+        try {
+            const driversDetailes = await createDrivesDeatiles({
+                userId: userProfile.$id,
+                licenseNumber,
+                vehicleNumber,
+                experience: Number(experience),
+                status: "pending",
+            })
+            console.log("Driver Detailes :- ", driversDetailes);
+        } catch (error) {
+            console.error(error);
+            alert(error.message);
+
+        }
+
 
     }
     return (

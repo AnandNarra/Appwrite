@@ -24,6 +24,10 @@ function Login() {
   const navigate = useNavigate();
   const appwriteAccount = new AppwriteAccount();
 
+  const setCurrentUser = useAuthStore((state) => state.setCurrentUser);
+  const setUserProfile = useAuthStore((state) => state.setUserProfile);
+
+
   function handleNavigateToRegisterPage() {
     navigate("/register");
   }
@@ -35,24 +39,19 @@ function Login() {
     }
 
     try {
-
-
       const result = await appwriteAccount.createAppwriteLogin(email, password);
-
       console.log(result, "anand");
 
       const authUser = await appwriteAccount.getAppwriteUser();
-
       console.log("zustand store ", authUser);
 
-
-      useAuthStore.getState().setCurrentUser(authUser);
-
-      
+      setCurrentUser(authUser);
 
       const profile = await getUserByAuthId(authUser.$id);
 
       console.log("profile", profile);
+
+      setUserProfile(profile)
 
 
       if (!profile) {
@@ -60,12 +59,12 @@ function Login() {
         return;
       }
       if (profile.role === "admin") {
-        console.log("admin");  
+        console.log("admin");
         navigate('/admin');
         return ''
       } else {
         console.log("user dashboard");
-        
+
         navigate("/findaRide", { replace: true });
         return ''
       }

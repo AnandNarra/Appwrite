@@ -16,18 +16,14 @@ const AuthInitializer = ({ children }) => {
     const initAuth = async () => {
       try {
         const authUser = await appwriteAccount.getAppwriteUser();
-
+        console.log("authUser :-" , authUser);
         
         if (!authUser) {
           setCurrentUser(null);
           setUserProfile(null);
           return;
         }
-
-       
         setCurrentUser(authUser);
-
-      
         const profile = await getUserByAuthId(authUser.$id);
         setUserProfile(profile);
 

@@ -14,7 +14,7 @@ class AppwriteTablesDB {
             const result = await this.tablesDb.createRow({
                 databaseId: APPWRITE_DB_ID,
                 tableId: tableId,
-                rowId: data.$id,
+                rowId: ID.unique(),
                 data: data
             })
 

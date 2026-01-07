@@ -19,6 +19,7 @@ import MyRides from './pages/user/MyRides';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AuthInitializer from './Components/AuthInitializer';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClient } from './queryClient';
 
 
 const router = createBrowserRouter([
