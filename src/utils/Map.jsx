@@ -17,10 +17,10 @@ function Recenter({ position }) {
 const Map = ({ pickup, drop, route }) => {
   const center = pickup
     ? [pickup.lat, pickup.lng]
-    : [12.9716, 77.5946];
+    : [17.3617, 78.4752];
 
   return (
-    <MapContainer center={center} zoom={12} className="w-full h-full">
+    <MapContainer center={center} zoom={10} className="w-full h-full">
       <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
       <Recenter position={pickup && [pickup.lat, pickup.lng]} />
